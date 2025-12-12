@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Blog</h1>
+  {% if user.is_authenticated %}
+    <p><a href="{% url 'blog:post_create' %}">Create new post</a></p>
+  {% endif %}
+  <ul>
+    {% for post in posts %}
+      <li>
+        <a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a>
+        {% if post.status == 'draft' and post.author == user %}
+          <strong>(Draft)</strong>
+        {% endif %}
+        <small>— by {{ post.author.username }}</small>
+      </li>
+    {% empty %}
+      <li>No posts yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
